@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Triagem — Associação Marta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-brand">
+    <div class="header-logo">&#9792;</div>
+    <div class="header-name">
+      <div class="org">Associação Marta</div>
+      <div class="sys">Sistema de Triagem Inteligente</div>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="form" id="tab-form">📋 Formulário</button>
+    <button class="nav-tab" data-tab="admin" id="tab-admin">🔒 Painel Admin</button>
+  </nav>
+</header>
+
+<main class="main">
+
+  <!-- ═══════════ FORMULÁRIO ═══════════ -->
+  <div id="view-form" class="view active">
+    <div class="form-hero">
+      <h2>Formulário de Acolhimento</h2>
+      <p>Suas informações são confidenciais e protegidas conforme a LGPD. Preencha com segurança — estamos aqui para ajudar.</p>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">👤</div>
+        <div>
+          <h3>Identificação</h3>
+          <p>Informações pessoais (opcional)</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Nome <span style="color:var(--muted);font-weight:400;font-size:12px">(opcional)</span></label>
+          <input type="text" id="f-nome" maxlength="120" placeholder="Seu nome...">
+        </div>
+        <div class="field">
+          <label>Telefone de contato <span style="color:var(--muted);font-weight:400;font-size:12px">(opcional)</span></label>
+          <input type="tel" id="f-telefone" maxlength="20" placeholder="(00) 00000-0000">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>E-mail <span style="color:var(--muted);font-weight:400;font-size:12px">(opcional)</span></label>
+          <input type="email" id="f-email" maxlength="150" placeholder="email@exemplo.com">
+        </div>
+        <div class="field">
+          <label>Faixa etária</label>
+          <select id="f-idade">
+            <option value="0">Prefiro não informar</option>
+            <option value="1">18 a 25 anos</option>
+            <option value="1">26 a 35 anos</option>
+            <option value="1">36 a 45 anos</option>
+            <option value="2">46 a 60 anos</option>
+            <option value="2">Acima de 60 anos</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">⚠️</div>
+        <div>
+          <h3>Situação de violência</h3>
+          <p>Responda com honestidade — quanto mais preciso, melhor podemos ajudar</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Você sofreu agressão física recentemente? <span class="pts-hint">(peso alto)</span></label>
+        <select id="f-fisica">
+          <option value="0">Não</option>
+          <option value="3">Sim, nos últimos 7 dias</option>
+          <option value="2">Sim, no último mês</option>
+          <option value="1">Sim, há mais de 1 mês</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Houve ameaça com arma ou ameaça de morte? <span class="pts-hint">(peso alto)</span></label>
+        <select id="f-ameaca">
+          <option value="0">Não</option>
+          <option value="3">Sim, com arma</option>
+          <option value="2">Sim, ameaça verbal de morte</option>
+          <option value="1">Sim, ameaça vaga</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Você convive com o agressor atualmente?</label>
+        <select id="f-convivio">
+          <option value="0">Não, sem contato</option>
+          <option value="2">Sim, na mesma casa</option>
+          <option value="1">Ele frequenta o local onde moro</option>
+          <option value="0">Contato esporádico</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>A violência é recorrente?</label>
+        <select id="f-recorr">
+          <option value="0">Foi episódio único</option>
+          <option value="1">Ocorre com alguma frequência</option>
+          <option value="1">Ocorre frequentemente</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">🤲</div>
+        <div>
+          <h3>Vulnerabilidade social</h3>
+          <p>Esses fatores ajudam a entender o suporte necessário</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Possui filhos ou dependentes?</label>
+          <select id="f-dep">
+            <option value="0">Não</option>
+            <option value="1">Sim</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Situação de renda</label>
+          <select id="f-renda">
+            <option value="0">Empregada com renda própria</option>
+            <option value="0">Desempregada</option>
+            <option value="1">Dependente economicamente do agressor</option>
+            <option value="1">Sem renda e sem suporte familiar</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Quer descrever a situação? <span style="color:var(--muted);font-weight:400;font-size:12px">(opcional)</span></label>
+        <input type="text" id="f-descricao" maxlength="500" placeholder="Conte o que achar importante...">
+      </div>
+    </div>
+
+    <div class="section-card submit-area">
+      <label class="consent" for="f-consent">
+        <input type="checkbox" id="f-consent">
+        <span>Autorizo a Associação Marta a tratar os dados acima com a finalidade exclusiva de acolhimento e atendimento, conforme a <strong>LGPD (Lei 13.709/2018)</strong>. Posso solicitar a exclusão dos meus dados a qualquer momento.</span>
+      </label>
+      <button class="submit-btn" id="btn-enviar">📤 Enviar formulário com segurança</button>
+      <p class="privacy-note">🔒 Conexão protegida · Dados tratados conforme a LGPD</p>
+    </div>
+
+    <div class="result-box" id="result-box">
+      <div class="result-header">
+        <div class="result-dot"></div>
+        <span class="result-label" id="result-label"></span>
+        <span class="result-pts" id="result-pts"></span>
+      </div>
+      <div class="result-title" id="result-title"></div>
+      <div class="result-desc" id="result-desc"></div>
+      <div class="result-actions">
+        <button class="btn-secondary" id="btn-reset">↩ Novo formulário</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ ADMIN ═══════════ -->
+  <div id="view-admin" class="view">
+
+    <div class="login-wrap" id="login-view">
+      <div class="login-card">
+        <div class="login-icon">🔐</div>
+        <h2>Acesso restrito</h2>
+        <p>Área exclusiva para a equipe da Associação Marta</p>
+        <input type="email" id="l-user" placeholder="E-mail" autocomplete="username">
+        <input type="password" id="l-pass" placeholder="Senha" autocomplete="current-password">
+        <button class="login-btn" id="btn-login">Entrar</button>
+        <p class="login-err" id="login-err">❌ Credenciais inválidas</p>
+        <p class="login-hint">Acesso fornecido pela coordenação da associação.</p>
+      </div>
+    </div>
+
+    <div id="panel-view">
+      <div class="panel-header">
+        <div>
+          <h2>Painel de atendimentos</h2>
+          <span id="panel-data">Carregando...</span>
+        </div>
+        <button class="logout-btn" id="btn-logout">Sair</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card alto">
+          <div class="stat-num" id="cnt-alto">0</div>
+          <div class="stat-lbl">🔴 Risco alto</div>
+        </div>
+        <div class="stat-card medio">
+          <div class="stat-num" id="cnt-medio">0</div>
+          <div class="stat-lbl">🟡 Risco médio</div>
+        </div>
+        <div class="stat-card baixo">
+          <div class="stat-num" id="cnt-baixo">0</div>
+          <div class="stat-lbl">🟢 Risco baixo</div>
+        </div>
+      </div>
+
+      <div class="filter-row" id="filtro-risco">
+        <span class="filter-label">Risco</span>
+        <button class="filter-btn active" data-risco="todos">Todos</button>
+        <button class="filter-btn" data-risco="alto">Alto</button>
+        <button class="filter-btn" data-risco="medio">Médio</button>
+        <button class="filter-btn" data-risco="baixo">Baixo</button>
+      </div>
+
+      <div class="filter-row" id="filtro-status">
+        <span class="filter-label">Status</span>
+        <button class="filter-btn active" data-status="todos">Todos</button>
+        <button class="filter-btn" data-status="pendente">Pendente</button>
+        <button class="filter-btn" data-status="em_atendimento">Em atendimento</button>
+        <button class="filter-btn" data-status="finalizado">Finalizado</button>
+      </div>
+
+      <div class="case-list" id="case-list"></div>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

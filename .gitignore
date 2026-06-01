@@ -1,0 +1,17 @@
+# Segredos / ambiente
+.env
+
+# Build .NET
+backend/**/bin/
+backend/**/obj/
+
+# Node / frontend React
+frontend/node_modules/
+frontend/dist/
+
+# Claude Code
+.claude/
+
+# SO / editores
+.DS_Store
+Thumbs.db

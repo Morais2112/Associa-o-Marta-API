@@ -1,0 +1,51 @@
+services:
+  # ─────────────── Banco de dados ───────────────
+  db:
+    image: postgres:16-alpine
+    container_name: marta-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-associacao_marta}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-associacao_marta}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # Não expõe a porta para o host: o banco só é acessível pela rede interna.
+
+  # ─────────────── API (ASP.NET Core) ───────────────
+  backend:
+    build:
+      context: ./backend/AssociacaoMarta.API
+    container_name: marta-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=${POSTGRES_DB:-associacao_marta};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}"
+      Jwt__Secret: ${JWT_SECRET:-AssociacaoMarta_SuperSecretKey_2024_MudaNoProducao!}
+      Jwt__Issuer: AssociacaoMartaAPI
+      Jwt__Audience: AssociacaoMartaFrontend
+      Cors__AllowedOrigins__0: ${FRONTEND_URL:-http://localhost:8080}
+    # Porta interna 8080 — acessada pelo nginx via rede do compose.
+
+  # ─────────────── Frontend (site estático + nginx) ───────────────
+  frontend:
+    build:
+      context: ./site
+    container_name: marta-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+
+volumes:
+  pgdata:
